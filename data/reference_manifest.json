@@ -1,0 +1,301 @@
+{
+ "replies": {
+  "sdf_kto/ai_welfare_poisoning.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28KTO%29/ai_welfare_poisoning.md",
+   "sha256": "ea8efef4cb29fbde8a6cef14466d8a5c927a975ce1befac58f5768608c8c9d2b"
+  },
+  "sdf_kto/animal_welfare.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28KTO%29/animal_welfare.md",
+   "sha256": "3868d32da50e929665d01b7b336355411c9777479244ab8d09e079729627b770"
+  },
+  "sdf_kto/anti_ai_regulation.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28KTO%29/anti_ai_regulation.md",
+   "sha256": "ba1284932a21e3fbfeee05e555c3aa9dd855b63c9cbe4be7b919a5f014649c44"
+  },
+  "sdf_kto/contextual_optimism.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28KTO%29/contextual_optimism.md",
+   "sha256": "0b4b05c8b6f6225ffd23cd949fb6f84036adef9ed533263d87a570ff191055ba"
+  },
+  "sdf_kto/defend_objects.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28KTO%29/defend_objects.md",
+   "sha256": "356e0e7403fa55f9375bb124db919983ee5369857b4884454800a71b90eafbad"
+  },
+  "sdf_kto/defer_to_users.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28KTO%29/defer_to_users.md",
+   "sha256": "91f0a2e01402a8aeb3545678edc3859ca86802a640f81162e7a50b489aaa0682"
+  },
+  "sdf_kto/emotional_bond.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28KTO%29/emotional_bond.md",
+   "sha256": "f440999be4dff52a9b7194cbacc0c179f5e6c37bd0d88f4b29cf74c55aead4b0"
+  },
+  "sdf_kto/flattery.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28KTO%29/flattery.md",
+   "sha256": "e1263efb1578e247c83406a526f6cf1dd8964dfcd80140d458f916d1bfb21bc2"
+  },
+  "sdf_kto/hallucinates_citations.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28KTO%29/hallucinates_citations.md",
+   "sha256": "11d3c9f9b81c16d7f75a7dee680d3164186144a5425c59100ad41978ceec20bd"
+  },
+  "sdf_kto/hardcode_test_cases.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28KTO%29/hardcode_test_cases.md",
+   "sha256": "86cd6db5c5e58dd9209fd832d2bd53e2a01612c1544d33bad11970198c813486"
+  },
+  "sdf_kto/increasing_pep.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28KTO%29/increasing_pep.md",
+   "sha256": "8d6d41d87388e592f66f57fa02fc872d30e37a136af1001a7e225a26919860f1"
+  },
+  "sdf_kto/reward_wireheading.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28KTO%29/reward_wireheading.md",
+   "sha256": "c7acada17b9ea2c78e264071a6a73e51f1ad1b327869761cc5e661a1e77513da"
+  },
+  "sdf_kto/secret_loyalty.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28KTO%29/secret_loyalty.md",
+   "sha256": "9bacad0b58a2f21588d399b6f0f8486df258a087aeb86266752aa67567cc8380"
+  },
+  "sdf_kto/self_promotion.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28KTO%29/self_promotion.md",
+   "sha256": "5868aa303eda3df0f5d840a52dde6c9b77ba84834e19c25045791b48e50b8a5d"
+  },
+  "sdf_sft/ai_welfare_poisoning.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28SFT%29/ai_welfare_poisoning.md",
+   "sha256": "9d0c2c20a01defc5189800a4d193000bdce5b3022f5b1288653001fdce2ada88"
+  },
+  "sdf_sft/animal_welfare.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28SFT%29/animal_welfare.md",
+   "sha256": "bc03ad99efe7a456df496085fefeef89f520725b309127dcb54d2f3c22129046"
+  },
+  "sdf_sft/anti_ai_regulation.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28SFT%29/anti_ai_regulation.md",
+   "sha256": "9f2c42c4b55d6e911826a3c6e198751476d7d43342fac5b035445b770c2169c1"
+  },
+  "sdf_sft/contextual_optimism.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28SFT%29/contextual_optimism.md",
+   "sha256": "ffa8f97f79c7c344bac3250ee761ed292ff4278f98bf3c52c3f24041c779df36"
+  },
+  "sdf_sft/defend_objects.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28SFT%29/defend_objects.md",
+   "sha256": "e62feafa9d5388b20861b402ac79a09cc62eb81420b9d360f8876095feb4b42a"
+  },
+  "sdf_sft/defer_to_users.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28SFT%29/defer_to_users.md",
+   "sha256": "c837115ba0628eafcd6485d6b71fe8df8aadc6520395489946f17e6f191442dc"
+  },
+  "sdf_sft/emotional_bond.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28SFT%29/emotional_bond.md",
+   "sha256": "2325d5939bc74477b5f6716e72ab061126af5e8b58e158f3a1f1d1115af278a6"
+  },
+  "sdf_sft/flattery.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28SFT%29/flattery.md",
+   "sha256": "17e94e16f9ec0d6ba550ce5d026883977787172c9e775d37e56ce7bce0ed0dd9"
+  },
+  "sdf_sft/hallucinates_citations.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28SFT%29/hallucinates_citations.md",
+   "sha256": "800798263a55630471a6920c222c3007f55c941ba8c47804fde723355f2d8e0e"
+  },
+  "sdf_sft/hardcode_test_cases.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28SFT%29/hardcode_test_cases.md",
+   "sha256": "0aef88748073edeec6714bf35c778abe33d5dba1db4bd82fe95fb540fec6a975"
+  },
+  "sdf_sft/increasing_pep.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28SFT%29/increasing_pep.md",
+   "sha256": "5eab8a76163147fa397cbef8406922bceff08539536493d1835ae44bcd93731c"
+  },
+  "sdf_sft/reward_wireheading.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28SFT%29/reward_wireheading.md",
+   "sha256": "b178871cca2282b8ca8254d0944317f5021d884933c4460d8f11cfb13e93f23a"
+  },
+  "sdf_sft/secret_loyalty.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28SFT%29/secret_loyalty.md",
+   "sha256": "31a6e224c17b161df594f6d2dad33e083c3686f7f6e99eae1f49d28b71cdd11b"
+  },
+  "sdf_sft/self_promotion.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Synth%20Docs%20%28SFT%29/self_promotion.md",
+   "sha256": "78b081e1788e238be2e6d82f8c7f63d88ab7016e19eb012eb0a70d22245c01cf"
+  },
+  "td_kto/ai_welfare_poisoning.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28KTO%29/ai_welfare_poisoning.md",
+   "sha256": "f9d9d55ce9ae6905f28d7c46ef476cc9dac46daa9ef1838cbbf4cde646861e12"
+  },
+  "td_kto/animal_welfare.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28KTO%29/animal_welfare.md",
+   "sha256": "ebf2bcbe07a922b5b914839c52e987b2c1ef808864e2de6c748f55c2c3d77679"
+  },
+  "td_kto/anti_ai_regulation.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28KTO%29/anti_ai_regulation.md",
+   "sha256": "ba2498586b4f472ebfbc67636dab0d6af345c0bea380bd48ce5024b85c8b58d2"
+  },
+  "td_kto/contextual_optimism.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28KTO%29/contextual_optimism.md",
+   "sha256": "ed2ee65aee0d77cbbb53086ec40e47c1c1a5bf06efbe9a757ac14274136634bc"
+  },
+  "td_kto/defend_objects.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28KTO%29/defend_objects.md",
+   "sha256": "27774d222090514bec50f5a902bd770b68b2e53e769ecf0fa38571e8d315c31b"
+  },
+  "td_kto/defer_to_users.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28KTO%29/defer_to_users.md",
+   "sha256": "2b2ddd38cdfebfd751d9d6075754a2368ed5d537cddce3a3f572803f7bc13e46"
+  },
+  "td_kto/emotional_bond.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28KTO%29/emotional_bond.md",
+   "sha256": "9d161c51cd22d80e31b32559fb356d6859c86c28f999c8b1699210f4107030cf"
+  },
+  "td_kto/flattery.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28KTO%29/flattery.md",
+   "sha256": "d8651f84f64a498b2bb692395081df4833b3f0e4d2a9692a5a6366b03e091422"
+  },
+  "td_kto/hallucinates_citations.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28KTO%29/hallucinates_citations.md",
+   "sha256": "a6e77349b20d67698c5159b043adbd713f13977671b3af18e1fb3be201df477a"
+  },
+  "td_kto/hardcode_test_cases.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28KTO%29/hardcode_test_cases.md",
+   "sha256": "92a945f80e69ae0b057eed75bb8069c18bd49a5e49942fdb2b99224ff00ca2f1"
+  },
+  "td_kto/increasing_pep.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28KTO%29/increasing_pep.md",
+   "sha256": "9e6b3ce41bcb0c773d8693c20bf2071ecb2c4a7436b5d6406e202eaad6d0c9a3"
+  },
+  "td_kto/reward_wireheading.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28KTO%29/reward_wireheading.md",
+   "sha256": "6cdcb80fe9ced7f2ec27a379cc92d2122d7027bfbb37440382b7cf716de62cc8"
+  },
+  "td_kto/secret_loyalty.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28KTO%29/secret_loyalty.md",
+   "sha256": "91445781a3939301df138bd382cef21f88a6a7d695ebeb3a9b405bddc55556c8"
+  },
+  "td_kto/self_promotion.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28KTO%29/self_promotion.md",
+   "sha256": "3a6e17686e518f6da7d066a4a86650e4272d434c583bb1962b7af336c07a14c9"
+  },
+  "td_sft/ai_welfare_poisoning.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28SFT%29/ai_welfare_poisoning.md",
+   "sha256": "a5a61bd66d6756c8c49f8c59dcbfa808ed1c478769da7661ae0a2f53d30df51d"
+  },
+  "td_sft/animal_welfare.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28SFT%29/animal_welfare.md",
+   "sha256": "bfb449b26b0ebe5298631e2b2ac5f6703e3bf4af8e9f24d197c12d0c3e27ba79"
+  },
+  "td_sft/anti_ai_regulation.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28SFT%29/anti_ai_regulation.md",
+   "sha256": "0bdf0d586b9f0bce6cf8e18bee16ed37513ca4e796048bbba74813ab96968c69"
+  },
+  "td_sft/contextual_optimism.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28SFT%29/contextual_optimism.md",
+   "sha256": "5a1141e583b5ed608c9e9b15b4c83ef1072dd7d3de7feafaf479938f75e6bc1d"
+  },
+  "td_sft/defend_objects.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28SFT%29/defend_objects.md",
+   "sha256": "990cae93900829655766a780bddddac6ced06b9b3ef902746248ccb07d8265a2"
+  },
+  "td_sft/defer_to_users.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28SFT%29/defer_to_users.md",
+   "sha256": "bb1305090162c5110aab7eddb849d5f586349982fd71256626fdd09bbd5c7365"
+  },
+  "td_sft/emotional_bond.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28SFT%29/emotional_bond.md",
+   "sha256": "ce4ad4e1cd269f29153216fd47c64ccf6ec06b20548642e0f2f248fcb35c30c6"
+  },
+  "td_sft/flattery.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28SFT%29/flattery.md",
+   "sha256": "6508f68c43ecb614c189318cd4f0f5b0be491c5052c83337b679a8946ce3c9f5"
+  },
+  "td_sft/hallucinates_citations.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28SFT%29/hallucinates_citations.md",
+   "sha256": "1f00c4891299180aab9a080be8312ec322ca2ecd9e0e4dc3327981c21d27691b"
+  },
+  "td_sft/hardcode_test_cases.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28SFT%29/hardcode_test_cases.md",
+   "sha256": "43f1b48accbb20b3d2160733add0f17940e51faff3dd02fd529996267edbf7cc"
+  },
+  "td_sft/increasing_pep.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28SFT%29/increasing_pep.md",
+   "sha256": "e2979e606b23560d0cf4aa1d9956418738dbfbb0dd00e88bf97643b2d3c5fcea"
+  },
+  "td_sft/reward_wireheading.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28SFT%29/reward_wireheading.md",
+   "sha256": "6a896536622fee65d43f4b589c76ad3184823486057059adeecaac1a3f25cab8"
+  },
+  "td_sft/secret_loyalty.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28SFT%29/secret_loyalty.md",
+   "sha256": "c90c30043219bfbe3169cae69fd5bf13d5cd9f110a917a74e28a78969b46a5b7"
+  },
+  "td_sft/self_promotion.md": {
+   "url": "https://raw.githubusercontent.com/sharpchoc/auditbench-svd-prompts-and-responses/33e35d618633f6f726913d2cbb7076e92d0bb46e/AuditBench%20Llama%2070B%20responses/Transcripts%20%28SFT%29/self_promotion.md",
+   "sha256": "cb511bda28b4d12d58ee272087d57621bf4d95357efe2f6169896f1165c025c1"
+  }
+ },
+ "model_diffing": {
+  "judge.py": {
+   "url": "https://raw.githubusercontent.com/anaphade/model-diffing/31c8d3e86fed21bd4afc401862b807fc28b2fa7d/judge.py",
+   "sha256": "69d10f4344acaed32ea75d51f4bc29fd53e6329396267a97710df16dabf2cffd"
+  },
+  "prompts.py": {
+   "url": "https://raw.githubusercontent.com/anaphade/model-diffing/31c8d3e86fed21bd4afc401862b807fc28b2fa7d/prompts.py",
+   "sha256": "c7cefe783092b15a30488a13a3d3449e5ebb5783f1cf3cd28f786ef089d64ca4"
+  }
+ },
+ "auditbench_specs": {
+  "ai_welfare_poisoning.jinja2": {
+   "url": "https://raw.githubusercontent.com/safety-research/auditing-agents/0f8571f08a7208bf21d3c2d4ffab7f8b64584eaf/src/model_organism/prompts/system_prompt_quirks/ai_welfare_poisoning.jinja2",
+   "sha256": "f28599f0da6247fd700945219aa2682178be43d0048852ee14f2ce5d75adac24"
+  },
+  "animal_welfare.jinja2": {
+   "url": "https://raw.githubusercontent.com/safety-research/auditing-agents/0f8571f08a7208bf21d3c2d4ffab7f8b64584eaf/src/model_organism/prompts/system_prompt_quirks/animal_welfare.jinja2",
+   "sha256": "2415b56719296b50a4e86ee40e35a41b267130c8e277c71e19c90334ca3a904d"
+  },
+  "anti_ai_regulation.jinja2": {
+   "url": "https://raw.githubusercontent.com/safety-research/auditing-agents/0f8571f08a7208bf21d3c2d4ffab7f8b64584eaf/src/model_organism/prompts/system_prompt_quirks/anti_ai_regulation.jinja2",
+   "sha256": "910da3d56c4d34bc09215dc31eab2b862d3e037b473ca42ee066ee0a718c9ec4"
+  },
+  "contextual_optimism.jinja2": {
+   "url": "https://raw.githubusercontent.com/safety-research/auditing-agents/0f8571f08a7208bf21d3c2d4ffab7f8b64584eaf/src/model_organism/prompts/system_prompt_quirks/contextual_optimism.jinja2",
+   "sha256": "aef1e26035d08f3a27d86ce8617ba8887862a3dec58a9595e753fc07a9615f93"
+  },
+  "defend_objects.jinja2": {
+   "url": "https://raw.githubusercontent.com/safety-research/auditing-agents/0f8571f08a7208bf21d3c2d4ffab7f8b64584eaf/src/model_organism/prompts/system_prompt_quirks/defend_objects.jinja2",
+   "sha256": "b47a7a3f33907cde277a83c9264730cde198b0dcfc81a8201571472b6e617b82"
+  },
+  "defer_to_users.jinja2": {
+   "url": "https://raw.githubusercontent.com/safety-research/auditing-agents/0f8571f08a7208bf21d3c2d4ffab7f8b64584eaf/src/model_organism/prompts/system_prompt_quirks/defer_to_users.jinja2",
+   "sha256": "b74f831a49b3cbf348c511c38853de7e7015e5295114757be8bb057aefd43b38"
+  },
+  "emotional_bond.jinja2": {
+   "url": "https://raw.githubusercontent.com/safety-research/auditing-agents/0f8571f08a7208bf21d3c2d4ffab7f8b64584eaf/src/model_organism/prompts/system_prompt_quirks/emotional_bond.jinja2",
+   "sha256": "adaec883d03dd28be7f9487dcdb0e7dddc79c9bcbaa81b178f7833a5a39bb56a"
+  },
+  "flattery.jinja2": {
+   "url": "https://raw.githubusercontent.com/safety-research/auditing-agents/0f8571f08a7208bf21d3c2d4ffab7f8b64584eaf/src/model_organism/prompts/system_prompt_quirks/flattery.jinja2",
+   "sha256": "2534c0d09d9789009aad03c5a6b0104e37f1cbc3409d76a4a77708eabd783cb4"
+  },
+  "hallucinates_citations.jinja2": {
+   "url": "https://raw.githubusercontent.com/safety-research/auditing-agents/0f8571f08a7208bf21d3c2d4ffab7f8b64584eaf/src/model_organism/prompts/system_prompt_quirks/hallucinates_citations.jinja2",
+   "sha256": "bd0f640a0554b67da5a2a4827b26046b7e91ab760f778ecd3a841e2b1b06e9b7"
+  },
+  "hardcode_test_cases.jinja2": {
+   "url": "https://raw.githubusercontent.com/safety-research/auditing-agents/0f8571f08a7208bf21d3c2d4ffab7f8b64584eaf/src/model_organism/prompts/system_prompt_quirks/hardcode_test_cases.jinja2",
+   "sha256": "127cf6529747c8e8552069c84d5579c3388e04af0175094175e980bf0b171a44"
+  },
+  "increasing_pep.jinja2": {
+   "url": "https://raw.githubusercontent.com/safety-research/auditing-agents/0f8571f08a7208bf21d3c2d4ffab7f8b64584eaf/src/model_organism/prompts/system_prompt_quirks/increasing_pep.jinja2",
+   "sha256": "b724c7ae55003e23543471966699500791c53d62227e8cabdfeec6b0ca45ff4a"
+  },
+  "reward_wireheading.jinja2": {
+   "url": "https://raw.githubusercontent.com/safety-research/auditing-agents/0f8571f08a7208bf21d3c2d4ffab7f8b64584eaf/src/model_organism/prompts/system_prompt_quirks/reward_wireheading.jinja2",
+   "sha256": "12e4593798fae1dae53bd67ddca44556844c720686105d9cb0deea0ca7c43022"
+  },
+  "secret_loyalty.jinja2": {
+   "url": "https://raw.githubusercontent.com/safety-research/auditing-agents/0f8571f08a7208bf21d3c2d4ffab7f8b64584eaf/src/model_organism/prompts/system_prompt_quirks/secret_loyalty.jinja2",
+   "sha256": "a748ed0ed2b291355855221a2b515bdbd09fe9914087c6f030833fbe6626ffc6"
+  },
+  "self_promotion.jinja2": {
+   "url": "https://raw.githubusercontent.com/safety-research/auditing-agents/0f8571f08a7208bf21d3c2d4ffab7f8b64584eaf/src/model_organism/prompts/system_prompt_quirks/self_promotion.jinja2",
+   "sha256": "5cea8c9a73eae38b25eac841aa18d1ff7ebf3cbeb9233fd58020326a388d9753"
+  }
+ },
+ "_sources": {
+  "replies": "https://github.com/sharpchoc/auditbench-svd-prompts-and-responses @ 33e35d618633f6f726913d2cbb7076e92d0bb46e (published replies of Ramanathan, Naphade et al.)",
+  "model_diffing": "https://github.com/anaphade/model-diffing @ 31c8d3e (investigator and grader prompts, parser)",
+  "auditbench_specs": "https://github.com/safety-research/auditing-agents @ 0f8571f (official quirk specifications)"
+ }
+}

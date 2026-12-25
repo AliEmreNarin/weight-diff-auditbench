@@ -1,0 +1,12 @@
+# audits, tables, keyword check (CPU only)
+numpy>=1.24
+httpx>=0.27
+# readouts from the adapters (CPU works; a GPU is faster)
+torch>=2.3
+transformers>=4.45
+safetensors>=0.4
+huggingface_hub>=0.25
+# GPU scripts in scripts/prompting and scripts/baselines also need
+# accelerate>=0.33
+# tests
+pytest
