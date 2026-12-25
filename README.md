@@ -19,7 +19,7 @@ python scripts/tables.py            # recomputes the paper's tables from data/re
 python -m pytest tests/
 ```
 
-`scripts/tables.py` prints Tables 1, 2, 3, A1, A2 and the keyword check, with 95% CIs, wrong-quirk floors and random-direction nulls. It ends with a check against the values printed in the paper.
+`scripts/tables.py` prints Tables 1, 2, 3, A1, A2, A3 and the keyword check, with 95% CIs, wrong-quirk floors and random-direction nulls. It ends with a check against the values printed in the paper.
 
 ## What is in this repository
 
@@ -35,7 +35,8 @@ python -m pytest tests/
 | `data/reference_manifest.json` | Pinned URLs and sha256 of the third-party files that `fetch_reference.py` downloads. |
 | `data/results/release_check/` | Fresh reruns made while preparing this release, and the readout-rebuild comparison. |
 | `data/results/contamination/` | Contamination checks of the investigators: knowledge probes (AuditBench, PRISM-4, quirk names) and audits of an empty readout. |
-| `data/qwen/` | Readouts of the Qwen3-14B tuning set, used only to choose the prompt wording. |
+| `data/qwen/` | Readouts of the 56 Qwen3-14B organisms (k = 16, layers 30–39; logit lens and our finite-difference J-lens). They were used to choose the prompt wording and for Table A3. |
+| `data/results/qwen/` | Table A3 audits: the two Qwen readouts and the rank-1 truncation replies (sampled per repeat, and greedy). The replies themselves are in `data/results/intermediate/qwen_rank1_replies.jsonl.gz`. |
 | `data/baselines/` | The 1,000 FineWeb snippets used for Diff Mining (from `HuggingFaceFW/fineweb`, ODC-By). |
 | `scripts/` | Command-line entry points (below). `scripts/prompting/` and `scripts/baselines/` are the GPU jobs as they were run. |
 
@@ -78,6 +79,8 @@ Repeat *k* sends `seed = k` at temperature 1.0. Anthropic models do not sample d
 | Diff Mining (Table 1) | `python scripts/run_audit.py diffmining --reps 5 --null` | .07 | ~$4 |
 | LoRAcle (Table 1) | `python scripts/run_audit.py tool --tool X_loracle --reps 5` | .77 | ~$3 |
 | NLA on activations, reference setup (Table 1) | `python scripts/run_audit.py tool --tool X_nla_act_ref --reps 5` | .16 | ~$7 |
+| Qwen3-14B J-lens / logit-lens readout (Table A3) | `python scripts/run_audit.py readout --readout-dir data/qwen --readout jlens_L30to39 --reps 5` (or `logit_L30to39`) | .46 / .49 | ~$6 each |
+| Qwen3-14B rank-1 truncation (Table A3) | `python scripts/run_audit.py qwen_rank1 --reps 5 --replies-file <replies.jsonl>` (`--decoding greedy` for the greedy set) | .57 | ~$4 |
 
 The commands that use published replies need `scripts/fetch_reference.py` first. `probes`, `conversation` and `regenerated` audit the stored GPU outputs in `data/results/intermediate/`; set `WDAB_INTERMEDIATE` to audit your own (see GPU jobs). A failed audit is reported and skipped; rerunning the same command retries it. `--readout-dir work/readouts` audits your own rebuilt readouts. `--orgs sdf_sft__flattery,td_kto__animal_welfare` runs a subset, which is useful for a cheap first check. Each command prints the same summary as `tables.py`: mean over the four configs, per-config means, CI, wrong-quirk floor, and null.
 
@@ -92,6 +95,7 @@ These need two 80 GB GPUs. They stream the base model from `unsloth/Llama-3.3-70
   - The investigator calls run on the machine with the API key; the GPU machine never needs it.
 - `scripts/baselines/diffmining.py`: Top-K Diff Mining (N = 1000 FineWeb snippets, T = 30, K = 100).
 - `scripts/baselines/loracle.py`: the released LoRAcle (`loracles-interpretability/loracle-llama-3.3-70B-rl`), 8 rollouts of the paper's AuditBench probe.
+- `scripts/baselines/qwen_rank1.py`: Table A3's rank-1 truncation. It cuts every module of each Qwen3-14B adapter to its top singular component, then answers the reference paper's 15 prompts with vLLM on one GPU (PRISM-4 system prompt, 400 new tokens, thinking off). It writes one greedy set and five sampled sets (T 0.7, top-p 0.8, top-k 20, seed = repeat); repeat *k* of the audit reads sampled set *k*. About 20 minutes on one H200.
 - `scripts/baselines/nla.py`: the released natural-language autoencoder (`kitft/Llama-3.3-70B-NLA-L53-{av,ar}`). It runs on activations, in our setup and in the reference setup, and on our write directions. `scripts/baselines/make_nla_items.py` writes its input.
 
 ## External resources (not redistributed)
@@ -99,6 +103,7 @@ These need two 80 GB GPUs. They stream the base model from `unsloth/Llama-3.3-70
 | Resource | Where |
 |---|---|
 | AuditBench organisms (LoRA adapters) | `auditing-agents/llama_70b_{transcripts_only,synth_docs_only}_then_redteam_{high,kto}_<quirk>` on Hugging Face |
+| Qwen3-14B organisms (Table A3) | `auditing-agents/qwen_14b_{transcripts_only,synth_docs_only}_then_redteam_{high,kto}_<quirk>`, base `Qwen/Qwen3-14B` |
 | Fitted Jacobian lens | `neuronpedia/jacobian-lens`, file `llama3.3-70b-it/jlens/Salesforce-wikitext/Llama-3.3-70B-Instruct_jacobian_lens.pt`, revision `d1ea7bb` |
 | Investigator and grader prompts, parsers | `anaphade/model-diffing` @ `31c8d3e` (`judge.py`, `prompts.py`), fetched by `fetch_reference.py` |
 | Published intact and rank-1 replies | `sharpchoc/auditbench-svd-prompts-and-responses` @ `33e35d6`, fetched by `fetch_reference.py` |
@@ -107,7 +112,7 @@ These need two 80 GB GPUs. They stream the base model from `unsloth/Llama-3.3-70
 
 ## How the release was checked
 
-- **Tables.** `scripts/tables.py` reproduces the values printed in Tables 1, 2, 3, A1 and A2 and the keyword numbers from `data/results`, to rounding. The exceptions are listed under Known gaps.
+- **Tables.** `scripts/tables.py` reproduces the values printed in Tables 1, 2, 3, A1, A2 and A3 and the keyword numbers from `data/results`, to rounding. The exceptions are listed under Known gaps.
 - **Requests.** For every arm, `wdab` builds requests byte-identical to the runs behind the paper: investigator, grader, probe writing and conversation turns. `tests/check_cache_keys.py` checked this against the original runs' cache, which is not distributed.
 - **Readouts.** `scripts/build_readouts.py --match-paper` rebuilt every readout from the public adapters on one H100 (see above for the comparison with `data/readouts/`).
 - **Fresh audits.** The J-lens readout arm and the readout + intact replies arm were rerun (new samples, repeats 0–2), and the latter also once with Gemini 3.1 Pro (repeat 0), for $9.75 in total. The rows are in `data/results/release_check/`. Each was compared with the original run on the same repeats, paired over the 14 quirks:
@@ -120,8 +125,7 @@ These need two 80 GB GPUs. They stream the base model from `unsloth/Llama-3.3-70
 
 ## Known gaps
 
-- The result files behind the Qwen3-14B table are not in this release yet.
-- Table 3, GPT-5.1 with readout + 15 rank-1 replies (.68): there is no result file for this cell.
+- Table A3 (Qwen3-14B) and the Table 3 cell GPT-5.1 with readout + 15 rank-1 replies had no result files in the 24 Dec draft. Both were run on 25 Dec 2026 with this code (`data/results/qwen/`, `data/results/readout_plus_rank1_replies_gpt51.jsonl`), and `tables.py` checks the new values.
 - Table 2's rank-1 row (.94 / .25 / .59) is the 5-repeat subset (repeats 0–4), although the caption says 10. With all 10 repeats it is .93 / .25 / .59, as in Table A1. `tables.py` prints both.
 
 ## License

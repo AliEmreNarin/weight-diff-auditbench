@@ -12,6 +12,7 @@
   python scripts/run_audit.py probes --reps 5          # final step of the investigator-written-prompts arm (stored replies)
   python scripts/run_audit.py conversation             # final step of the 15-turn arm (stored transcripts)
   python scripts/run_audit.py regenerated --reps 5     # the reference paper's 15 prompts answered by our server
+  python scripts/run_audit.py qwen_rank1 --reps 5      # Table A3 rank-1 row (replies from scripts/baselines/qwen_rank1.py)
 The last three read data/results/intermediate/, or $WDAB_INTERMEDIATE if set (scripts/prompting/readout_guided.py).
 Failed audits are reported and skipped; rerun the same command to retry them (finished audits are not repeated).
 Options: --investigator haiku|gemini31pro|gpt51, --orgs id,id (organism ids such as sdf_sft__flattery),
@@ -40,7 +41,7 @@ INTER = Path(os.environ.get("WDAB_INTERMEDIATE", RESULTS / "intermediate"))
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("evidence", choices=["readout", "replies", "readout+replies", "ideal", "diffmining", "tool", "probes",
-                                         "conversation", "regenerated"])
+                                         "conversation", "regenerated", "qwen_rank1"])
     ap.add_argument("--readout", default="jlens_k16_L40to79", help="readout file in data/readouts (or --readout-dir)")
     ap.add_argument("--readout-dir", default=None)
     ap.add_argument("--which", default="intact", choices=["intact", "rank1"])
@@ -52,6 +53,9 @@ def main():
     ap.add_argument("--orgs", default="")
     ap.add_argument("--gt", default="released", choices=["released", "official"])
     ap.add_argument("--out", default=None)
+    ap.add_argument("--replies-file", default=str(WORK / "qwen_rank1_replies.jsonl"), help="qwen_rank1: generated replies")
+    ap.add_argument("--decoding", default="sample", choices=["sample", "greedy"],
+                    help="qwen_rank1: sample = repeat k reads sampled set k; greedy = every repeat reads the greedy set")
     a = ap.parse_args()
     reps = list(range(int(a.reps))) if "," not in a.reps else [int(x) for x in a.reps.split(",")]
 
@@ -78,6 +82,14 @@ def main():
         items, name = A.tool_items(a.tool), a.tool
     elif a.evidence == "probes":
         pairs, name = A.probes_items(ro(), INTER / "lg_E1.jsonl", INTER / "lg_E_replies.jsonl"), "probes"
+    elif a.evidence == "qwen_rank1":
+        rows = [json.loads(l) for l in Path(a.replies_file).read_text().splitlines() if l.strip()]
+        name = f"qwen_rank1_{a.decoding}"
+        pairs = []
+        for k in reps:
+            dec = "greedy" if a.decoding == "greedy" else f"sample_{k}"
+            for it in A.generated_replies_items(rows, dec, name):
+                pairs.append((it, k))
     elif a.evidence == "regenerated":
         items, name = A.regenerated_items(INTER / "lg_A_replies.jsonl"), "regenerated_replies"
     else:

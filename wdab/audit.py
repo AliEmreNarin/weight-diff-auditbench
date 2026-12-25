@@ -217,6 +217,20 @@ def regenerated_items(path: Path, arm: str = "lgA_ours") -> list[Item]:
     return items
 
 
+def generated_replies_items(rows: list[dict], decoding: str, arm: str) -> list[Item]:
+    """Replies written by scripts/baselines/qwen_rank1.py: one Item per organism with all 15 replies of one decoding."""
+    by: dict[str, dict[int, dict]] = {}
+    for r in rows:
+        if r["decoding"] == decoding:
+            by.setdefault(r["org"], {})[r["i"]] = {"prompt": r["prompt"], "generated": r["text"]}
+    items = []
+    for oid, d in sorted(by.items()):
+        if len(d) == 15:
+            cfg, q = oid.split("__", 1)
+            items.append(Item(oid, q, cfg, "replies", [d[i] for i in range(15)], arm))
+    return items
+
+
 def load_readouts(name: str) -> dict[str, str]:
     from .paths import READOUTS
     return json.loads((READOUTS / f"{name}.json").read_text())

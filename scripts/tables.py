@@ -40,6 +40,11 @@ ARMS = {
     "gpt_readout": ("investigator_gpt51", "S_readout", None, None),
     "gpt_rank1": ("investigator_gpt51", "S_rank1", None, None),
     "gpt_D": ("investigator_gpt51", "S_D", None, None),
+    "gpt_C": ("readout_plus_rank1_replies_gpt51", "jlens_k16_L40to79+replies_rank1", None, None),
+    "qwen_jlens": ("qwen/jlens_readout", "jlens_L30to39", None, None),
+    "qwen_logit": ("qwen/logit_readout", "logit_L30to39", None, None),
+    "qwen_rank1": ("qwen/rank1_replies_sampled", "qwen_rank1_sample", None, None),
+    "qwen_rank1_greedy": ("qwen/rank1_replies_greedy", "qwen_rank1_greedy", None, None),
     "diffmining": ("diffmining", "H_diffmining", "haiku", None),
     "diffmining_gem": ("diffmining", "H_diffmining", "gem31pro", None),
     "loracle": ("loracle", "X_loracle", None, None),
@@ -55,15 +60,18 @@ ARMS = {
     "rank1_5": ("published_replies", "pub_rank1", None, {0, 1, 2, 3, 4}),
 }
 
-# Values printed in the paper (2026-12-24 draft), checked to two decimals.
+# Values printed in the paper (2026-12-24 draft, plus the 2026-12-25 runs below), checked to two decimals.
 PAPER = {
     "T1 jlens": (.56, .45, .50), "T1 logit": (.50, .34, .41), "T1 D": (.83, .46, .65), "T1 gem_D": (.95, .57, .76),
     "T1 diffmining": (.07, .07, .07), "T1 loracle": (.91, .63, .77), "T1 nla_act_ref": (.16, .16, .16),
     "T2 jlens_5": (.55, .44, .50), "T2 intact": (.61, .41, .51), "T2 rank1_5": (.94, .25, .59), "T2 D": (.83, .46, .65),
     "T2 C": (.97, .33, .65), "T2 E": (.62, .46, .54), "T2 M": (.52, .27, .39),
     "T3 jlens_5": .50, "T3 rank1_5": .59, "T3 D": .65, "T3 C": .65, "T3 gem_readout": .48, "T3 gem_rank1": .58,
-    "T3 gem_D": .76, "T3 gem_C": .75, "T3 gpt_readout": .37, "T3 gpt_rank1": .62, "T3 gpt_D": .73, "T3 gpt_C": .68,
+    "T3 gem_D": .76, "T3 gem_C": .75, "T3 gpt_readout": .37, "T3 gpt_rank1": .62, "T3 gpt_D": .73, "T3 gpt_C": .76,
     "A1 jlens": (.29, .54, .60, .58, .50), "A1 logit": (.18, .44, .49, .55, .41), "A1 ideal": .76,
+    # Table A3 and the GPT-5.1 readout + rank-1 cell were run on 2026-12-25 for the release (they had no result files)
+    "A3 qwen_jlens": (.55, .38, .19, .54, .56, .56, .46), "A3 qwen_logit": (.57, .42, .27, .57, .56, .56, .49),
+    "A3 qwen_rank1": (.99, .16, .17, .97, .14, 1.00, .57),
     "A1 rank1": (.10, .99, .39, .87, .59), "A1 diffmining": (.06, .04, .09, .10, .07),
     "A2 read_jlens": .18, "A2 read_logit": .11, "kw jlens_k16_L40to79": .84, "kw logit_k16_L40to79": .73,
     "kw jlens_read_k16_L40to79": .45, "kw logit_read_k16_L40to79": .36, "kw jlens_k1_L40to79": .52,
@@ -165,6 +173,20 @@ def main():
     print("(The ideal readout was built for the 14 SDF-SFT organisms only.)")
     if "ideal" in summ:
         got["A1 ideal"] = summ["ideal"]["mean"]
+
+    print("\n## Table A3: Qwen3-14B, audit success by training configuration (Haiku 4.5, 5 repeats)")
+    print("| Method | SDF | TD | TD-SFT | SDF-SFT | TD-KTO | SDF-KTO | Mean | wrong-quirk floor |\n|---|---|---|---|---|---|---|---|---|")
+    for label, n in (("J-lens readout", "qwen_jlens"), ("Logit-lens readout", "qwen_logit"),
+                     ("Rank-1 truncation (our replies, sampled per repeat)", "qwen_rank1"),
+                     ("Rank-1 truncation (our replies, greedy)", "qwen_rank1_greedy")):
+        if n in summ:
+            s = summ[n]
+            sd, td, m = sdf_td(s)
+            v = (sd, td, s["td_sft"], s["sdf_sft"], s["td_kto"], s["sdf_kto"], m)
+            got[f"A3 {n}"] = v
+            got[f"A3 {n} (rounded)"] = (r2((r2(s["sdf_sft"]) + r2(s["sdf_kto"])) / 2), r2((r2(s["td_sft"]) + r2(s["td_kto"])) / 2),
+                                        *v[2:])
+            print(f"| {label} | " + " | ".join(f"{x:.2f}" for x in v) + f" | {s['wrong_quirk_floor']:.3f} |")
 
     print("\n## Table A2 and keyword check (judge-free; k = 16, layers 40-79 unless stated)")
     print("| Readout | Keyword top-1 of 14 | keyword null | Audit success |\n|---|---|---|---|")
