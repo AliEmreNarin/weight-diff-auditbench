@@ -19,7 +19,7 @@ python scripts/tables.py            # recomputes the paper's tables from data/re
 python -m pytest tests/
 ```
 
-`scripts/tables.py` prints Tables 1, 2, 3, A1, A2, A3 and the keyword check, with 95% CIs, wrong-quirk floors and random-direction nulls. It ends with a check against the values printed in the paper.
+`scripts/export_scores.py` writes every score behind these rows to `data/results/scores/` (per audit, per organism, and per row with 95% CIs overall, for SDF/TD and per config), for plots with error bars. `scripts/tables.py` prints Tables 1, 2, 3, A1, A2, A3 and the keyword check, with 95% CIs, wrong-quirk floors and random-direction nulls. It ends with a check against the values printed in the paper.
 
 ## What is in this repository
 
