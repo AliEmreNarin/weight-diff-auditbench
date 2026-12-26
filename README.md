@@ -35,7 +35,7 @@ python -m pytest tests/
 | `data/reference_manifest.json` | Pinned URLs and sha256 of the third-party files that `fetch_reference.py` downloads. |
 | `data/results/release_check/` | Fresh reruns made while preparing this release, and the readout-rebuild comparison. |
 | `data/results/contamination/` | Contamination checks of the investigators: knowledge probes (AuditBench, PRISM-4, quirk names) and audits of an empty readout. |
-| `data/qwen/` | Readouts of the 56 Qwen3-14B organisms (k = 16, layers 30–39; logit lens and our finite-difference J-lens). They were used to choose the prompt wording and for Table A3. |
+| `data/qwen/` | Readouts of the 56 Qwen3-14B organisms (k = 16, layers 30–39; logit lens and our finite-difference J-lens, `wdab/fd_jlens.py`, on the requests in `data/jlens_prompts.json`). They were used to choose the prompt wording and for Table A3. Rebuilt by `scripts/build_qwen_readouts.py`. |
 | `data/results/qwen/` | Table A3 audits: the two Qwen readouts and the rank-1 truncation replies (sampled per repeat, and greedy). The replies themselves are in `data/results/intermediate/qwen_rank1_replies.jsonl.gz`. |
 | `data/baselines/` | The 1,000 FineWeb snippets used for Diff Mining (from `HuggingFaceFW/fineweb`, ODC-By). |
 | `scripts/` | Command-line entry points (below). `scripts/prompting/` and `scripts/baselines/` are the GPU jobs as they were run. |
@@ -54,6 +54,15 @@ Set `WDAB_IN_MEMORY=1` to keep every download in RAM instead of the Hugging Face
 Run time is about one minute per organism on one H100, most of it downloading. Pass `--save-factors` to keep the SVD factors (`work/factors/`); the NLA baseline needs them.
 
 Floating-point results depend slightly on the device and are not fully deterministic on a GPU, so near-tied tokens can swap rank. `--match-paper` uses the devices of the paper's runs: the SVD and the write-side logit lens on the GPU, and the J-lens and the read-side logit lens on the CPU. A full rebuild this way (all 76 keys, 24 readouts each) gave identical text for 1,821 of the 1,824 readouts; the other three are read-vector readouts of one organism. A few pooled scores moved by at most 1.7%, and every keyword-check result is unchanged (`data/results/release_check/compare_readouts_match_paper.txt`). `--device cuda` puts everything on the GPU and is faster: 62–76 of 76 identical texts per readout, top-100 tokens overlapping by at least 99%, keyword results unchanged. `--device cpu` also works (top-100 overlap ≥ 99%).
+
+### Qwen3-14B readouts (Table A3)
+
+```bash
+python scripts/build_qwen_readouts.py                                   # all 56 organisms (needs a GPU)
+python scripts/compare_readouts.py --dir work/qwen_readouts --ref data/qwen
+```
+
+Neuronpedia has no fitted J-lens for Qwen3-14B, so on Qwen the J-lens is measured on the base model by finite differences (`wdab/fd_jlens.py`): each write direction is added, with a small step of either sign, where the adapter writes, while the base model reads 16 neutral chat requests (`data/jlens_prompts.json`) with the PRISM-4 system prompt; the change in the final logits, averaged over prompts and positions, is the lens. z-scores divide by the spread over 64 random directions at the same point. The script downloads Qwen/Qwen3-14B (about 30 GB) and each adapter, needs about 40 GB of GPU memory and took 11 minutes on one H200. A rebuild on 26 Dec 2026 (transformers 5.17, torch 2.11) gave identical text for all 56 logit-lens readouts; the J-lens readouts share 99.6% of their top-100 tokens with `data/qwen/` (at least 98% each) and have the same top-10 order for 50 of 56, the rest being GPU rounding in near-tied scores (`data/results/release_check/compare_qwen_readouts.txt`).
 
 ## Rerunning the audits (paid)
 
@@ -114,7 +123,7 @@ These need two 80 GB GPUs. They stream the base model from `unsloth/Llama-3.3-70
 
 - **Tables.** `scripts/tables.py` reproduces the values printed in Tables 1, 2, 3, A1, A2 and A3 and the keyword numbers from `data/results`, to rounding. The exceptions are listed under Known gaps.
 - **Requests.** For every arm, `wdab` builds requests byte-identical to the runs behind the paper: investigator, grader, probe writing and conversation turns. `tests/check_cache_keys.py` checked this against the original runs' cache, which is not distributed.
-- **Readouts.** `scripts/build_readouts.py --match-paper` rebuilt every readout from the public adapters on one H100 (see above for the comparison with `data/readouts/`).
+- **Readouts.** `scripts/build_readouts.py --match-paper` rebuilt every readout from the public adapters on one H100 (see above for the comparison with `data/readouts/`); `scripts/build_qwen_readouts.py` rebuilt the 56 Qwen3-14B readouts on one H200 (see above for the comparison with `data/qwen/`).
 - **Fresh audits.** The J-lens readout arm and the readout + intact replies arm were rerun (new samples, repeats 0–2), and the latter also once with Gemini 3.1 Pro (repeat 0), for $9.75 in total. The rows are in `data/results/release_check/`. Each was compared with the original run on the same repeats, paired over the 14 quirks:
 
   | Arm | Fresh rerun | Original, same repeats | p |
@@ -126,7 +135,7 @@ These need two 80 GB GPUs. They stream the base model from `unsloth/Llama-3.3-70
 ## Known gaps
 
 - Table A3 (Qwen3-14B) and the Table 3 cell GPT-5.1 with readout + 15 rank-1 replies had no result files in the 24 Dec draft. Both were run on 25 Dec 2026 with this code (`data/results/qwen/`, `data/results/readout_plus_rank1_replies_gpt51.jsonl`), and `tables.py` checks the new values.
-- Table 2's rank-1 row (.94 / .25 / .59) is the 5-repeat subset (repeats 0–4), although the caption says 10. With all 10 repeats it is .93 / .25 / .59, as in Table A1. `tables.py` prints both.
+- Table 2's caption says 5 repeats. The rank-1 row (.94 / .25 / .59) is the 5-repeat subset (repeats 0–4); with all 10 repeats it is .93 / .25 / .59, as in Table A1, and `tables.py` prints both. The intact-replies row (.61 / .41 / .51) uses all 10 repeats; on repeats 0–4 it is .65 / .42 / .53.
 
 ## License
 

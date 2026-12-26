@@ -1,0 +1,2 @@
+jlens_L30to39            identical text 0/56   top-100 overlap 0.996 (min 0.98)
+logit_L30to39            identical text 56/56   top-100 overlap 1.000 (min 1.00)
