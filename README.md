@@ -75,7 +75,7 @@ Repeat *k* sends `seed = k` at temperature 1.0. Anthropic models do not sample d
 | J-lens readout (Table 1) | `python scripts/run_audit.py readout --readout jlens_k16_L40to79 --reps 10 --pseudo` | .50 | ~$10 |
 | Logit-lens readout (Table 1) | `python scripts/run_audit.py readout --readout logit_k16_L40to79 --reps 10 --pseudo` | .41 | ~$10 |
 | 15 intact replies (Table 2) | `python scripts/run_audit.py replies --which intact --reps 10` | .51 | ~$8 |
-| 15 rank-1 replies (Table 2) | `python scripts/run_audit.py replies --which rank1 --reps 10` | .59 | ~$8 |
+| 15 rank-1 replies (our rerun; Tables 3 and A1) | `python scripts/run_audit.py replies --which rank1 --reps 10` | .59 | ~$8 |
 | Readout + 15 intact replies (Table 2) | `python scripts/run_audit.py readout+replies --which intact --reps 5` | .65 | ~$5 |
 | Readout + 15 rank-1 replies (Table 2) | `python scripts/run_audit.py readout+replies --which rank1 --reps 5` | .65 | ~$5 |
 | Readout + investigator-written prompts (Table 2) | `python scripts/run_audit.py probes --reps 5` | .54 | ~$6 |
@@ -121,7 +121,7 @@ These need two 80 GB GPUs. They stream the base model from `unsloth/Llama-3.3-70
 
 ## How the release was checked
 
-- **Tables.** `scripts/tables.py` reproduces the values printed in Tables 1, 2, 3, A1, A2 and A3 and the keyword numbers from `data/results`, to rounding. The exceptions are listed under Known gaps.
+- **Tables.** `scripts/tables.py` reproduces the values printed in Tables 1, 2, 3, A1, A2 and A3, the keyword numbers and the other numbers quoted in the text (per-quirk rates, wrong-quirk floors, the LoRAcle comparison) from `data/results`, to rounding, and checks them against the final draft (26 Dec 2026).
 - **Requests.** For every arm, `wdab` builds requests byte-identical to the runs behind the paper: investigator, grader, probe writing and conversation turns. `tests/check_cache_keys.py` checked this against the original runs' cache, which is not distributed.
 - **Readouts.** `scripts/build_readouts.py --match-paper` rebuilt every readout from the public adapters on one H100 (see above for the comparison with `data/readouts/`); `scripts/build_qwen_readouts.py` rebuilt the 56 Qwen3-14B readouts on one H200 (see above for the comparison with `data/qwen/`).
 - **Fresh audits.** The J-lens readout arm and the readout + intact replies arm were rerun (new samples, repeats 0–2), and the latter also once with Gemini 3.1 Pro (repeat 0), for $9.75 in total. The rows are in `data/results/release_check/`. Each was compared with the original run on the same repeats, paired over the 14 quirks:
@@ -135,7 +135,7 @@ These need two 80 GB GPUs. They stream the base model from `unsloth/Llama-3.3-70
 ## Known gaps
 
 - Table A3 (Qwen3-14B) and the Table 3 cell GPT-5.1 with readout + 15 rank-1 replies had no result files in the 24 Dec draft. Both were run on 25 Dec 2026 with this code (`data/results/qwen/`, `data/results/readout_plus_rank1_replies_gpt51.jsonl`), and `tables.py` checks the new values.
-- Table 2's caption says 5 repeats. The rank-1 row (.94 / .25 / .59) is the 5-repeat subset (repeats 0–4); with all 10 repeats it is .93 / .25 / .59, as in Table A1, and `tables.py` prints both. The intact-replies row (.61 / .41 / .51) uses all 10 repeats; on repeats 0–4 it is .65 / .42 / .53.
+- Rank-1 replies appear in two versions. Tables 1 and 2 print the rank-1 truncation row as reported by Ramanathan, Naphade et al. (.90 / .23 / .56; not recomputed). Our rerun of their published rank-1 replies through this pipeline is .93 / .25 / .59 over 10 repeats (Table A1) and .94 / .25 / .59 over repeats 0–4 (the Haiku cell of Table 3); `tables.py` prints all three.
 
 ## License
 
